@@ -1,87 +1,842 @@
-<!doctype html>
-<html lang="bn">
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b32">
-  <meta name="description" content="ইসলাম মেডিকেল এন্ড ই-সেন্টার — মেডিকেল সার্ভিস, ফটোকপি, প্রিন্টিং, অনলাইন ও কম্পিউটার সেবা।">
-  <title>ইসলাম মেডিকেল এন্ড ই-সেন্টার | রুহুল আমিন</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ইসলাম মেডিকেল এন্ড ই-সেন্টার — রুহুল আমিন</title>
+  <meta name="description" content="ইসলাম মেডিকেল এন্ড ই-সেন্টার (প্রোঃ রুহুল আমিন) — গাজি মাহমুদ চৌরাস্তা, নিশান বাড়িয়া, বরগুনা সদর। মেডিকেল সার্ভিস, ফটোকপি, কম্পিউটারের যাবতীয় কাজ, অনলাইন আবেদন, ছবি তোলা ও প্রিন্ট এবং কাস্টম কম্পিউটার বিল্ড।" />
+  <meta name="keywords" content="ইসলাম মেডিকেল এন্ড ই-সেন্টার, রুহুল আমিন, বরগুনা সদর, গাজি মাহমুদ চৌরাস্তা, মেডিকেল সার্ভিস, ফটোকপি, অনলাইন সেবা, ছবি প্রিন্ট, কাস্টম কম্পিউটার" />
+  <meta name="author" content="রুহুল আমিন — ইসলাম মেডিকেল এন্ড ই-সেন্টার" />
+  <meta name="robots" content="index, follow" />
+  <meta id="themeColorMeta" name="theme-color" content="#1E0A10" />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bn_BD" />
+  <meta property="og:title" content="ইসলাম মেডিকেল এন্ড ই-সেন্টার — রুহুল আমিন" />
+  <meta property="og:description" content="বিশ্বস্ত মেডিকেল সার্ভিস, ফটোকপি, অনলাইন আবেদন, ছবি তোলা-প্রিন্ট ও কাস্টম কম্পিউটার সেবা — গাজি মাহমুদ চৌরাস্তা, বরগুনা সদর।" />
+  <meta property="og:image" content="./assets/ruhul-amin-portrait.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ইসলাম মেডিকেল এন্ড ই-সেন্টার — রুহুল আমিন" />
+  <meta name="twitter:description" content="মেডিকেল, ফটোকপি, অনলাইন সেবা, ছবি প্রিন্ট ও কাস্টম কম্পিউটার বিল্ড — বরগুনা সদর।" />
+
+  <link rel="icon" type="image/jpeg" href="./assets/imec-logo.jpg" />
+  <link rel="apple-touch-icon" href="./assets/imec-logo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Antonio:wght@400;500;600;700&family=Galada&family=Hanken+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">ই</span><span>ইসলাম মেডিকেল <small>এন্ড ই-সেন্টার</small></span></a>
-    <button class="menu-toggle" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
-    <nav class="nav">
-      <a href="#home">হোম</a><a href="#about">পরিচিতি</a><a href="#services">সেবাসমূহ</a><a href="#contact">যোগাযোগ</a>
-      <a class="nav-cta" href="https://wa.me/8801719565306" target="_blank" rel="noopener">WhatsApp ↗</a>
-    </nav>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-wrap">
+        <span class="header-logo-plate">
+          <img src="./assets/imec-logo.jpg" alt="IMEC লোগো" decoding="async" />
+        </span>
+        <span class="brand-link">
+          <span class="brand-title">ইসলাম মেডিকেল এন্ড ই-সেন্টার</span>
+          <span class="brand-sub">রুহুল আমিন • বরগুনা সদর</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="প্রধান মেনু">
+        <a href="#work">বিশেষ সেবা</a>
+        <a href="#about">পরিচিতি</a>
+        <a href="#services">সকল সার্ভিস</a>
+        <a href="#guides">গাইড</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="থিম পরিবর্তন করুন" title="লাইট / ডার্ক মোড">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="মেনু খুলুন" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> আপনার বিশ্বস্ত সেবা কেন্দ্র</p>
-        <h1>আপনার প্রয়োজন,<br><em>আমাদের সেবা।</em></h1>
-        <p class="hero-lead">মেডিকেল সেবা থেকে শুরু করে ডিজিটাল ও কম্পিউটারের যাবতীয় কাজ—সবকিছু এক ঠিকানায়।</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#services">আমাদের সেবাসমূহ <span>↗</span></a>
-          <a class="button button-quiet" href="https://wa.me/8801719565306" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a>
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button id="drawerClose" class="icon-btn drawer-close" type="button" aria-label="মেনু বন্ধ করুন">✕</button>
+    <a href="#work" class="drawer-link">বিশেষ সেবা</a>
+    <a href="#about" class="drawer-link">পরিচিতি</a>
+    <a href="#services" class="drawer-link">সকল সার্ভিস</a>
+    <a href="#before-after" class="drawer-link">ছবি এডিটিং</a>
+    <a href="#guides" class="drawer-link">গাইড</a>
+    <a href="#contact" class="drawer-link">যোগাযোগ</a>
+  </div>
+
+  <!-- 1. HERO SECTION (Sticky Scroll: Name First -> Waist-Up Frameless Portrait -> Fade Out) -->
+  <section id="top" class="hero">
+    <div class="hero-sticky">
+      <canvas id="heroRainCanvas" class="hero-rain-canvas" aria-hidden="true"></canvas>
+      <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+        <defs>
+          <filter id="waterWaveFilter" x="-10%" y="-20%" width="120%" height="140%">
+            <feTurbulence id="waveTurb" type="fractalNoise" baseFrequency="0.012 0.032" numOctaves="2" seed="3" result="noise" />
+            <feDisplacementMap id="waveDisp" in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- Giant Bengali Name (Visible First with Rain + Water Ripple Wave) -->
+      <div id="heroWordmarkWrap" class="hero-wordmark-wrap">
+        <div id="heroWordmark" class="hero-wordmark">
+          <span class="wm-line" id="wmLine1">ইসলাম মেডিকেল</span>
+          <span class="wm-line" id="wmLine2">এন্ড ই-সেন্টার</span>
         </div>
-        <div class="hero-meta"><span class="meta-line"></span><span>ISLAM MEDICAL & E-CENTER</span><span class="meta-dot">•</span><span>RUHUL AMIN</span></div>
       </div>
-      <div class="hero-visual">
-        <div class="image-orbit"></div>
-        <div class="portrait-frame"><img src="assets/ruhul-amin.webp" alt="রুহুল আমিন"></div>
-        <div class="floating-note note-top"><span class="note-icon">✦</span><span><b>এক জায়গায়</b><small>বিভিন্ন প্রয়োজনীয় সেবা</small></span></div>
-        <div class="floating-note note-bottom"><span class="online-dot"></span><span><b>সরাসরি যোগাযোগ</b><small>ফোন ও WhatsApp</small></span></div>
-        <span class="visual-index">01 / 04</span>
+
+      <!-- Frameless Waist-Up Portrait (Appears on Scroll, Then Fades Out) -->
+      <div class="hero-portrait-stage">
+        <div id="heroPortrait" class="hero-portrait-frameless">
+          <img src="./assets/hero-portrait.png" alt="রুহুল আমিন — ইসলাম মেডিকেল এন্ড ই-সেন্টার" decoding="async" fetchpriority="high" />
+        </div>
       </div>
-    </section>
 
-    <section class="intro-strip">
-      <div class="section-wrap strip-inner"><span>01 — WHO WE ARE</span><p>সহজ, নির্ভরযোগ্য ও প্রয়োজনভিত্তিক সেবা—আপনার হাতের কাছেই।</p><span class="strip-symbol">✳</span></div>
-    </section>
+      <!-- Corner Identity & Actions -->
+      <div class="container hero-overlay-ui">
+        <div class="hero-left">
+          <p class="hero-script">বিশ্বস্ত সেবা, আপনার হাতের নাগালে।</p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-solid" data-open-modal="সাধারণ সেবা">সেবা বুক করুন ↗</button>
+            <a href="tel:01719565306" class="btn-outline">কল: 01719565306</a>
+          </div>
+        </div>
 
-    <section class="about section-wrap" id="about">
-      <div class="section-kicker">02 / পরিচিতি</div>
-      <div class="about-content">
-        <div><h2>একটি ঠিকানা,<br><em>নানা রকম সেবা।</em></h2></div>
-        <div class="about-text"><p>ইসলাম মেডিকেল এন্ড ই-সেন্টার একটি বহুমুখী সেবা কেন্দ্র। এখানে মেডিকেল-সংক্রান্ত সেবা, ফটোকপি, ছবি তোলা ও প্রিন্ট, অনলাইন আবেদন এবং কম্পিউটারের বিভিন্ন কাজের জন্য যোগাযোগ করতে পারবেন।</p><p>আপনার প্রয়োজন বুঝে যত্নসহকারে সেবা দেওয়াই আমাদের লক্ষ্য।</p><div class="signature">রুহুল আমিন <span>— পরিচালনায়</span></div></div>
+        <div class="hero-right">
+          <div class="hero-name-tag">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z"/>
+            </svg>
+            রুহুল আমিন
+          </div>
+          <div class="hero-location">
+            গাজি মাহমুদ চৌরাস্তা, নিশান বাড়িয়া<br />
+            বরগুনা সদর, বরগুনা
+          </div>
+          <div class="stamp-badge" style="width:92px; height:92px;" data-open-modal="দ্রুত যোগাযোগ" title="সেবার জন্য যোগাযোগ করুন">
+            <svg class="spin-ring" viewBox="0 0 120 120">
+              <defs>
+                <path id="heroStampPath" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="currentColor" font-size="11.5" font-weight="600" letter-spacing="2.2">
+                <textPath href="#heroStampPath">মেডিকেল • অনলাইন • কম্পিউটার • ফটোকপি • </textPath>
+              </text>
+            </svg>
+            <span class="stamp-center" style="width:34px; height:34px; font-size:15px;">↘</span>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <section class="services section-wrap" id="services">
-      <div class="services-heading"><div><div class="section-kicker">03 / WHAT WE DO</div><h2>আমাদের <em>সেবাসমূহ</em></h2></div><p>আপনার দৈনন্দিন প্রয়োজনের জন্য<br>প্রয়োজনীয় সেবা এক জায়গায়।</p></div>
-      <div class="service-grid">
-        <article class="service-card"><span class="service-no">01</span><div class="service-icon">✚</div><h3>মেডিকেল সার্ভিস</h3><p>মেডিকেল-সংক্রান্ত প্রয়োজনীয় সেবা ও সহায়তা।</p><a href="#contact">বিস্তারিত জানতে <b>↗</b></a></article>
-        <article class="service-card"><span class="service-no">02</span><div class="service-icon">▤</div><h3>ফটোকপি ও প্রিন্টিং</h3><p>ডকুমেন্ট ফটোকপি, প্রিন্ট, স্ক্যান ও প্রয়োজনীয় কাগজপত্রের কাজ।</p><a href="#contact">বিস্তারিত জানতে <b>↗</b></a></article>
-        <article class="service-card"><span class="service-no">03</span><div class="service-icon">◎</div><h3>ছবি তোলা ও প্রিন্ট</h3><p>প্রয়োজনীয় ছবি তোলা, পাসপোর্ট সাইজ ছবি ও ফটো প্রিন্ট।</p><a href="#contact">বিস্তারিত জানতে <b>↗</b></a></article>
-        <article class="service-card"><span class="service-no">04</span><div class="service-icon">⌘</div><h3>অনলাইন সেবা</h3><p>অনলাইন ফরম পূরণ, আবেদন ও ইন্টারনেটভিত্তিক বিভিন্ন কাজ।</p><a href="#contact">বিস্তারিত জানতে <b>↗</b></a></article>
-        <article class="service-card"><span class="service-no">05</span><div class="service-icon">▣</div><h3>কম্পিউটারের যাবতীয় কাজ</h3><p>টাইপিং, ডকুমেন্ট তৈরি, সম্পাদনা ও কম্পিউটার-সংক্রান্ত কাজ।</p><a href="#contact">বিস্তারিত জানতে <b>↗</b></a></article>
-        <article class="service-card"><span class="service-no">06</span><div class="service-icon">⚙</div><h3>কম্পিউটার কাস্টমাইজ</h3><p>আপনার প্রয়োজন অনুযায়ী কম্পিউটার কনফিগারেশন ও কাস্টমাইজেশনে সহায়তা।</p><a href="#contact">বিস্তারিত জানতে <b>↗</b></a></article>
+      <div id="scrollHint" class="scroll-hint">নিচে স্ক্রল করুন ↓</div>
+    </div>
+  </section>
+
+  <!-- 1.5 POST-HERO TRANSPARENT WATER-LIQUID RISING NAME ANIMATION -->
+  <section id="liquid-rise" class="liquid-stage" aria-label="ইসলাম মেডিকেল এন্ড ই-সেন্টার">
+    <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="liquidTextFilter" x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence id="liquidTurb" type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="2" seed="7" result="lqNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="lqNoise" scale="3.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    <div id="liquidBackdrop" class="liquid-stage-backdrop" aria-hidden="true"></div>
+    <div class="liquid-center-caption reveal">
+      <span class="liquid-kicker">ইসলাম মেডিকেল এন্ড ই-সেন্টার</span>
+      <h2 class="liquid-glass-title">স্বাস্থ্যসেবা • ফটোকপি • অনলাইন • কম্পিউটার</h2>
+    </div>
+  </section>
+
+  <!-- 2. SELECTED WORK / MAIN SERVICES SHOWCASE -->
+  <section id="work" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">প্রধান সেবাসমূহ ↘</span>
+          <h2 class="section-title">এক নজরে আমাদের কাজ</h2>
+        </div>
+        <p class="section-desc">দৈনন্দিন মেডিকেল সেবা থেকে শুরু করে আধুনিক কম্পিউটার, প্রিন্টিং ও অনলাইন কাজের সম্পূর্ণ সমাধান।</p>
       </div>
-    </section>
 
-    <section class="contact-band section-wrap" id="contact">
-      <div class="contact-panel">
-        <div class="section-kicker">04 / GET IN TOUCH</div>
-        <div class="contact-layout"><div><h2>কোনো সেবা<br><em>প্রয়োজন?</em></h2><p>আপনার প্রয়োজনের কথা জানাতে সরাসরি যোগাযোগ করুন।</p></div>
-        <div class="contact-details">
-          <a href="tel:+8801719565306"><span>মোবাইল</span><b>01719-565306 ↗</b></a>
-          <a href="https://wa.me/8801719565306" target="_blank" rel="noopener"><span>WhatsApp</span><b>বার্তা পাঠান ↗</b></a>
-          <a href="mailto:islammadical.306@gmail.com"><span>ই-মেইল</span><b>islammadical.306@gmail.com ↗</b></a>
-        </div></div>
-        <div class="contact-bottom"><span>ISLAM MEDICAL & E-CENTER</span><a class="button button-light" href="https://wa.me/8801719565306" target="_blank" rel="noopener">এখনই যোগাযোগ করুন ↗</a></div>
+      <div class="work-grid-top">
+        <article class="work-card reveal" data-open-modal="মেডিকেল সার্ভিস">
+          <div class="work-img-box">
+            <img src="./assets/service-medical.jpg" loading="lazy" decoding="async" alt="মেডিকেল সার্ভিস" />
+          </div>
+          <div class="work-meta">
+            <div>
+              <div class="work-idx">01</div>
+              <h3 class="work-title">মেডিকেল সার্ভিস</h3>
+              <div class="work-tags">প্রাথমিক স্বাস্থ্যসেবা • ওষুধ ও পরামর্শ</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-open-modal="যেকোনো কম্পিউটার কাস্টমাইজ">
+          <div class="work-img-box">
+            <img src="./assets/service-pc.jpg" loading="lazy" decoding="async" alt="কম্পিউটার কাস্টমাইজ" />
+          </div>
+          <div class="work-meta">
+            <div>
+              <div class="work-idx">02</div>
+              <h3 class="work-title">কাস্টম কম্পিউটার</h3>
+              <div class="work-tags">পিসি বিল্ড • আপগ্রেড • কাস্টম সেটআপ</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-open-modal="ছবি তোলা ও ছবি প্রিন্ট">
+          <div class="work-img-box">
+            <img src="./assets/service-photo.jpg" loading="lazy" decoding="async" alt="ছবি তোলা ও ছবি প্রিন্ট" />
+          </div>
+          <div class="work-meta">
+            <div>
+              <div class="work-idx">03</div>
+              <h3 class="work-title">ছবি তোলা ও প্রিন্ট</h3>
+              <div class="work-tags">পাসপোর্ট • স্ট্যাম্প • গ্লোসি প্রিন্ট</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </article>
       </div>
-    </section>
-  </main>
 
-  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">ই</span><span>ইসলাম মেডিকেল <small>এন্ড ই-সেন্টার</small></span></a><span>© <span id="year"></span> Islam Medical & E-Center</span><a href="#home">উপরে ফিরে যান ↑</a></footer>
-  <script src="script.js"></script>
+      <div class="work-grid-bottom">
+        <article class="work-card reveal" data-open-modal="অনলাইন সেবা">
+          <div class="work-img-box">
+            <img src="./assets/service-online.jpg" loading="lazy" decoding="async" alt="অনলাইন সেবা ও ই-সেন্টার" />
+          </div>
+          <div class="work-meta">
+            <div>
+              <div class="work-idx">04</div>
+              <h3 class="work-title">অনলাইন ও ই-সেন্টার সেবা</h3>
+              <div class="work-tags">আবেদন • ফর্ম পূরণ • কম্পিউটারের যাবতীয় কাজ</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-open-modal="ফটোকপি">
+          <div class="work-img-box">
+            <img src="./assets/service-photocopy.jpg" loading="lazy" decoding="async" alt="ফটোকপি ও ডকুমেন্ট প্রিন্ট" />
+          </div>
+          <div class="work-meta">
+            <div>
+              <div class="work-idx">05</div>
+              <h3 class="work-title">ফটোকপি ও ডকুমেন্ট</h3>
+              <div class="work-tags">সাদাকালো ও রঙিন কপি • স্ক্যান ও প্রিন্ট</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT / INTRO -->
+  <section id="about" class="section hairline-t">
+    <div class="container about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-inner">
+          <img src="./assets/ruhul-amin-portrait.jpg" alt="রুহুল আমিন পোর্ট্রেট" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="section-kicker">পরিচিতি ↘</span>
+        <h2 class="about-heading">
+          সঠিক ও দ্রুত <span class="accent">মেডিকেল ও ডিজিটাল</span> সেবা, একই ঠিকানায়।
+        </h2>
+        <p class="about-body">
+          আমি <strong>রুহুল আমিন</strong> — <strong>ইসলাম মেডিকেল এন্ড ই-সেন্টার</strong>-এর মাধ্যমে বরগুনা সদরে স্থানীয় মানুষজনের প্রয়োজনীয় স্বাস্থ্যসেবা, ফটোকপি, ছবি তোলা ও প্রিন্ট, অনলাইন আবেদন এবং যেকোনো কম্পিউটারের কাজ ও কাস্টমাইজেশন যত্ন ও নির্ভরতার সাথে দিয়ে আসছি। আপনার জরুরি কাজ যেন নির্ভুল ও সময়মতো শেষ হয়, সেটিই আমাদের প্রধান লক্ষ্য।
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num" data-target="7" data-suffix="+">0</div>
+            <div class="stat-label">মূল সেবা বিভাগ</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="100" data-suffix="%">0</div>
+            <div class="stat-label">সঠিক ও যত্নশীল কাজ</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="1" data-suffix="">0</div>
+            <div class="stat-label">সমন্বিত ই-সেন্টার</div>
+          </div>
+        </div>
+
+        <div class="signature-card">
+          <div class="signature-plate">
+            <img src="./assets/signature.jpg" loading="lazy" decoding="async" alt="রুহুল আমিন স্বাক্ষর" />
+          </div>
+          <span class="signature-caption">স্বাক্ষর — রুহুল আমিন (প্রোপ্রাইটর)</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="https://wa.me/8801719565306" target="_blank" rel="noopener noreferrer" class="btn-solid">WhatsApp-এ মেসেজ দিন ↗</a>
+          <button type="button" class="btn-outline" id="copyPhoneBtn">নম্বর কপি করুন: 01719565306</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SYSTEMS & THE PROCESS -->
+  <section id="process" class="section">
+    <div class="container">
+      <div class="systems-box reveal">
+        <div class="systems-left">
+          <div>
+            <div class="sys-label">অফিসিয়াল লোগো</div>
+            <div class="logo-plate-lg">
+              <img src="./assets/imec-logo.jpg" alt="ইসলাম মেডিকেল এন্ড ই-সেন্টার লোগো" loading="lazy" decoding="async" />
+            </div>
+            <div class="logo-suite-sub" style="text-align:center;">প্রোঃ রুহুল আমিন • বরগুনা সদর</div>
+          </div>
+
+          <div style="text-align:center;">
+            <div class="sys-label">কিউআর কোড</div>
+            <div class="qr-card">
+              <img src="./assets/qr-code.png" loading="lazy" decoding="async" alt="ইসলাম মেডিকেল এন্ড ই-সেন্টার QR কোড" />
+              <span class="qr-label">স্ক্যান করুন</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="sys-label">ব্র্যান্ড কালার প্যালেট</div>
+            <div class="palette-row">
+              <div class="swatch" style="background:#141414" title="#141414"></div>
+              <div class="swatch" style="background:#1E0A10" title="#1E0A10"></div>
+              <div class="swatch" style="background:#EAD3C8" title="#EAD3C8"></div>
+              <div class="swatch" style="background:#E18B7C" title="#E18B7C"></div>
+              <div class="swatch" style="background:#D28072" title="#D28072"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sys-label">সরাসরি যোগাযোগ</div>
+            <div class="quick-contact-stack">
+              <a href="tel:01719565306" class="quick-link-row">
+                <span>মোবাইল কল</span>
+                <span class="text-accent">01719565306 ↗</span>
+              </a>
+              <a href="https://wa.me/8801719565306" target="_blank" rel="noopener noreferrer" class="quick-link-row">
+                <span>WhatsApp</span>
+                <span class="text-accent">চ্যাট শুরু করুন ↗</span>
+              </a>
+              <a href="mailto:islammadical.306@gmail.com" class="quick-link-row">
+                <span>ইমেইল</span>
+                <span class="text-accent">পাঠান ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="systems-right">
+          <span class="section-kicker">কাজের পদ্ধতি ↘</span>
+          <h2 class="section-title" style="font-size:clamp(28px, 3.6vw, 44px);">যেভাবে আমরা আপনার কাজ সম্পন্ন করি</h2>
+
+          <div class="process-list">
+            <div class="process-row">
+              <div class="process-num">01</div>
+              <div>
+                <h3 class="process-title">শুনুন ও পরামর্শ</h3>
+                <p class="process-desc">আপনার প্রয়োজন—মেডিকেল সেবা, অনলাইন আবেদন বা কাস্টম পিসি বিল্ড—সবকিছু মনোযোগ দিয়ে শুনে সঠিক পরামর্শ দিই।</p>
+              </div>
+            </div>
+            <div class="process-row">
+              <div class="process-num">02</div>
+              <div>
+                <h3 class="process-title">তথ্য যাচাই ও প্রস্তুতি</h3>
+                <p class="process-desc">ডকুমেন্ট, ছবির মাপ বা কম্পিউটারের পার্টস আগে থেকেই যাচাই করে নিই যেন কোনো ভুল না থাকে।</p>
+              </div>
+            </div>
+            <div class="process-row">
+              <div class="process-num">03</div>
+              <div>
+                <h3 class="process-title">নিখুঁত কাজ ও প্রিন্ট</h3>
+                <p class="process-desc">আধুনিক সফটওয়্যার ও প্রিন্টারের মাধ্যমে পরিষ্কার ফটোকপি, ছবি প্রিন্ট বা কাস্টম সেটআপ সম্পন্ন করি।</p>
+              </div>
+            </div>
+            <div class="process-row">
+              <div class="process-num">04</div>
+              <div>
+                <h3 class="process-title">দ্রুত ডেলিভারি</h3>
+                <p class="process-desc">কাজ শেষে পুনরায় চেক করে দ্রুত হাতে হাতে অথবা WhatsApp/ইমেইলে কপি পৌঁছে দিই।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-collage">
+            <img src="./assets/service-medical.jpg" loading="lazy" decoding="async" alt="মেডিকেল" />
+            <img src="./assets/service-pc.jpg" loading="lazy" decoding="async" alt="কম্পিউটার" />
+            <img src="./assets/service-photo.jpg" loading="lazy" decoding="async" alt="ফটোগ্রাফি" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ALL 7 SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">সকল সার্ভিস ↘</span>
+          <h2 class="section-title">আমাদের ৭টি মূল সেবা</h2>
+        </div>
+        <p class="section-desc">যেকোনো সেবায় ক্লিক করে সরাসরি WhatsApp বা ইমেইলে আপনার প্রয়োজন জানান।</p>
+      </div>
+
+      <div class="services-list reveal">
+        <div class="service-row" data-open-modal="মেডিকেল সার্ভিস">
+          <span class="service-idx">01</span>
+          <h3 class="service-name">মেডিকেল সার্ভিস</h3>
+          <p class="service-desc">প্রাথমিক স্বাস্থ্যসেবা, প্রয়োজনীয় ওষুধ ও স্বাস্থ্যবিষয়ক পরামর্শ সেবা।</p>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-row" data-open-modal="ফটোকপি">
+          <span class="service-idx">02</span>
+          <h3 class="service-name">ফটোকপি</h3>
+          <p class="service-desc">স্পষ্ট ও দ্রুত সাদাকালো এবং রঙিন ফটোকপি, স্ক্যানিং ও ডকুমেন্ট কপি।</p>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-row" data-open-modal="কম্পিউটারের যাবতীয় কাজ">
+          <span class="service-idx">03</span>
+          <h3 class="service-name">কম্পিউটারের যাবতীয় কাজ</h3>
+          <p class="service-desc">বাংলা-ইংরেজি টাইপিং, কম্পোজ, অফিস ফাইল, ডাটা এন্ট্রি ও সফটওয়্যার সাপোর্ট।</p>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-row" data-open-modal="অনলাইন সেবা">
+          <span class="service-idx">04</span>
+          <h3 class="service-name">অনলাইন সেবা</h3>
+          <p class="service-desc">চাকরির আবেদন, ভর্তি, জন্মনিবন্ধন, এনআইডি ও সকল সরকারি-বেসরকারি অনলাইন ফর্ম।</p>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-row" data-open-modal="ছবি তোলা">
+          <span class="service-idx">05</span>
+          <h3 class="service-name">ছবি তোলা</h3>
+          <p class="service-desc">পাসপোর্ট, স্ট্যাম্প ও যেকোনো অফিসিয়াল প্রয়োজনের জন্য পরিষ্কার ছবি তোলা।</p>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-row" data-open-modal="ছবি প্রিন্ট">
+          <span class="service-idx">06</span>
+          <h3 class="service-name">ছবি প্রিন্ট</h3>
+          <p class="service-desc">উন্নত গ্লোসি পেপারে হাই-কোয়ালিটি ছবি প্রিন্ট, ব্যাকগ্রাউন্ড পরিবর্তন ও রিটাচ।</p>
+          <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-row" data-open-modal="যেকোনো কম্পিউটার কাস্টমাইজ">
+          <span class="service-idx">07</span>
+          <h3 class="service-name">যেকোনো কম্পিউটার কাস্টমাইজ</h3>
+          <p class="service-desc">আপনার বাজেট ও কাজের ধরন অনুযায়ী কাস্টম ডেস্কটপ বিল্ড, আপগ্রেড ও উইন্ডোজ সেটআপ।</p>
+          <span class="service-arrow">↗</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BEFORE & AFTER INTERACTIVE SLIDER -->
+  <section id="before-after" class="section">
+    <div class="container">
+      <div class="ba-card reveal">
+        <div class="ba-content">
+          <span class="section-kicker">বিফোর অ্যান্ড আফটার ↘</span>
+          <h2 class="ba-heading">সাধারণ ছবি থেকে নিখুঁত স্টুডিও কোয়ালিটি।</h2>
+          <p class="text-muted" style="margin:0; font-size:15.5px;">
+            ডান পাশের স্লাইডারটি বামে-ডানে টেনে দেখুন কীভাবে একটি সাধারণ ব্যাকগ্রাউন্ডের ছবি এডিট করে নিখুঁত লাইটিং, ক্লিন ব্যাকগ্রাউন্ড এবং প্রিন্ট-রেডি পোর্ট্রেট তৈরি করা হয়।
+          </p>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-solid" data-open-modal="ছবি প্রিন্ট ও এডিটিং">ছবি এডিট ও প্রিন্ট অর্ডার করুন ↗</button>
+          </div>
+        </div>
+
+        <div id="baContainer" class="ba-slider-wrap">
+          <img class="ba-img" src="./assets/photo-before.jpg" alt="আগের ছবি (Before)" />
+          <div id="baClip" class="ba-after-clip">
+            <img id="baAfterImg" src="./assets/ruhul-amin-portrait.jpg" alt="এডিট করা ছবি (After)" />
+          </div>
+          <div id="baDivider" class="ba-divider"></div>
+          <button id="baHandle" class="ba-handle" type="button" aria-label="তুলনা করার স্লাইডার">‹ ›</button>
+          <span class="ba-badge after">AFTER</span>
+          <span class="ba-badge before">BEFORE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TABBED SERVICE PROMISES (Client Words Layout) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal" style="border-bottom:none; margin-bottom:20px; padding-bottom:0;">
+        <div>
+          <span class="section-kicker">আমাদের প্রতিশ্রুতি ↘</span>
+          <h2 class="section-title">কেন আমাদের কাছে আসবেন</h2>
+        </div>
+      </div>
+
+      <div class="promise-grid reveal">
+        <div class="promise-tabs" role="tablist">
+          <button type="button" class="promise-tab active" data-tab="0" role="tab">
+            <span class="tab-icon-circle">০১</span>
+            <span>
+              <span class="tab-title">দ্রুত ও নির্ভুল সেবা</span>
+              <span class="tab-sub">সময়ের মূল্য দিয়ে কাজ</span>
+            </span>
+          </button>
+          <button type="button" class="promise-tab" data-tab="1" role="tab">
+            <span class="tab-icon-circle">০২</span>
+            <span>
+              <span class="tab-title">সঠিক ও সাশ্রয়ী মূল্য</span>
+              <span class="tab-sub">স্বচ্ছ ও ন্যায্য চার্জ</span>
+            </span>
+          </button>
+          <button type="button" class="promise-tab" data-tab="2" role="tab">
+            <span class="tab-icon-circle">০৩</span>
+            <span>
+              <span class="tab-title">ডকুমেন্টের গোপনীয়তা</span>
+              <span class="tab-sub">সম্পূর্ণ নিরাপদ ব্যবস্থাপনা</span>
+            </span>
+          </button>
+        </div>
+
+        <div>
+          <blockquote id="promiseQuote" class="promise-quote">
+            “অনলাইন আবেদন, ফটোকপি কিংবা ছবি প্রিন্ট—প্রতিটি কাজ ভালোভাবে যাচাই করে দ্রুত ও নির্ভুলভাবে সম্পন্ন করা হয়।”
+          </blockquote>
+          <p id="promiseSub" class="promise-quote-sub">— ইসলাম মেডিকেল এন্ড ই-সেন্টার, রুহুল আমিন</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. QUICK SERVICE OVERVIEW TABLE (Awards Layout) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">সেবার তালিকা ↘</span>
+          <h2 class="section-title">কাজের ধরন ও সুবিধা</h2>
+        </div>
+        <p class="section-desc">WhatsApp-এ ফাইল পাঠিয়ে আগেই প্রিন্ট বা কাজের অর্ডার দিতে পারেন।</p>
+      </div>
+
+      <div class="specs-table reveal">
+        <div class="specs-row">
+          <span class="specs-cat">মেডিকেল</span>
+          <span class="specs-title">মেডিকেল সার্ভিস</span>
+          <span class="specs-detail">প্রাথমিক সেবা ও প্রয়োজনীয় পরামর্শ</span>
+          <span class="specs-detail">সরাসরি কেন্দ্রে</span>
+          <button type="button" class="specs-action" data-open-modal="মেডিকেল সার্ভিস">↗</button>
+        </div>
+        <div class="specs-row">
+          <span class="specs-cat">প্রিন্টিং</span>
+          <span class="specs-title">ফটোকপি ও ডকুমেন্ট</span>
+          <span class="specs-detail">সাদাকালো ও রঙিন কপি, স্ক্যান</span>
+          <span class="specs-detail">তাৎক্ষণিক সেবা</span>
+          <button type="button" class="specs-action" data-open-modal="ফটোকপি">↗</button>
+        </div>
+        <div class="specs-row">
+          <span class="specs-cat">স্টুডিও</span>
+          <span class="specs-title">ছবি তোলা ও প্রিন্ট</span>
+          <span class="specs-detail">পাসপোর্ট, স্ট্যাম্প, ব্যাকগ্রাউন্ড চেঞ্জ</span>
+          <span class="specs-detail">গ্লোসি ও ম্যাট</span>
+          <button type="button" class="specs-action" data-open-modal="ছবি প্রিন্ট">↗</button>
+        </div>
+        <div class="specs-row">
+          <span class="specs-cat">ডিজিটাল</span>
+          <span class="specs-title">অনলাইন ও কম্পিউটার কাজ</span>
+          <span class="specs-detail">আবেদন, কম্পোজ, অফিস ডকুমেন্ট</span>
+          <span class="specs-detail">WhatsApp সাপোর্ট</span>
+          <button type="button" class="specs-action" data-open-modal="অনলাইন সেবা">↗</button>
+        </div>
+        <div class="specs-row">
+          <span class="specs-cat">হার্ডওয়্যার</span>
+          <span class="specs-title">কম্পিউটার কাস্টমাইজ</span>
+          <span class="specs-detail">কাস্টম পিসি বিল্ড ও আপগ্রেড</span>
+          <span class="specs-detail">বাজেট অনুযায়ী</span>
+          <button type="button" class="specs-action" data-open-modal="যেকোনো কম্পিউটার কাস্টমাইজ">↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FROM THE JOURNAL / GUIDES -->
+  <section id="guides" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">প্রয়োজনীয় গাইড ↘</span>
+          <h2 class="section-title">টিপস ও তথ্য</h2>
+        </div>
+        <p class="section-desc">দৈনন্দিন অনলাইন কাজ, ছবি প্রিন্ট ও কম্পিউটার বিল্ডের জরুরি কিছু পরামর্শ।</p>
+      </div>
+
+      <div class="journal-grid reveal">
+        <article class="journal-card" data-article="0">
+          <div class="journal-img">
+            <img src="./assets/service-photo.jpg" loading="lazy" decoding="async" alt="ছবির সঠিক মাপ" />
+          </div>
+          <div class="journal-body">
+            <div class="journal-meta">ছবি ও প্রিন্ট • ২ মিনিট পাঠ</div>
+            <h3 class="journal-title">অনলাইন আবেদন ও পাসপোর্ট ছবির সঠিক মাপ কী হওয়া উচিত?</h3>
+          </div>
+        </article>
+
+        <article class="journal-card" data-article="1">
+          <div class="journal-img">
+            <img src="./assets/service-pc.jpg" loading="lazy" decoding="async" alt="কাস্টম কম্পিউটার টিপস" />
+          </div>
+          <div class="journal-body">
+            <div class="journal-meta">কম্পিউটার • ৩ মিনিট পাঠ</div>
+            <h3 class="journal-title">বাজেটের মধ্যে ভালো কাস্টম পিসি বিল্ড করার আগে যা দেখবেন</h3>
+          </div>
+        </article>
+
+        <article class="journal-card" data-article="2">
+          <div class="journal-img">
+            <img src="./assets/service-online.jpg" loading="lazy" decoding="async" alt="অনলাইন আবেদন গাইড" />
+          </div>
+          <div class="journal-body">
+            <div class="journal-meta">অনলাইন সেবা • ২ মিনিট পাঠ</div>
+            <h3 class="journal-title">চাকরি বা সরকারি অনলাইন আবেদনের আগে যে কাগজপত্র সাথে রাখবেন</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ ACCORDION -->
+  <section id="faq" class="section">
+    <div class="container faq-grid">
+      <div class="reveal">
+        <span class="section-kicker">সাধারণ জিজ্ঞাসা ↘</span>
+        <h2 class="section-title">প্রায়ই যেসব প্রশ্ন করা হয়</h2>
+        <p class="text-muted" style="margin-top:14px; font-size:15.5px;">
+          আরও কিছু জানার থাকলে সরাসরি কল করুন <strong>01719565306</strong> নম্বরে অথবা WhatsApp-এ মেসেজ দিন।
+        </p>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>WhatsApp-এ ফাইল বা ছবি পাঠিয়ে প্রিন্ট করা যায়?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">হ্যাঁ, অবশ্যই। আমাদের WhatsApp নম্বর <strong>01719565306</strong>-এ ডকুমেন্ট বা ছবি পাঠিয়ে দিলে আগে থেকেই প্রিন্ট ও প্রস্তুত করে রাখা হয়।</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>পুরোনো বা সাধারণ ছবির ব্যাকগ্রাউন্ড পরিবর্তন করে প্রিন্ট করেন?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">হ্যাঁ, সাদা, নীল বা যেকোনো অফিসিয়াল ব্যাকগ্রাউন্ড দিয়ে পাসপোর্ট, স্ট্যাম্প ও বড় সাইজের গ্লোসি ছবি প্রিন্ট করা হয়।</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>কাস্টম কম্পিউটার বানানোর আগে বাজেট পরামর্শ পাওয়া যাবে?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">অবশ্যই। অফিস, পড়াশোনা, ডিজাইন বা গেমিং—আপনার কাজ ও বাজেট অনুযায়ী সঠিক কম্পিউটার পার্টস নির্বাচন ও কাস্টমাইজ করে দেওয়া হয়।</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>কোন কোন অনলাইন সেবা দেওয়া হয়?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">সরকারি-বেসরকারি চাকরির আবেদন, ভর্তি ফর্ম, জন্মনিবন্ধন, এনআইডি সংশোধন আবেদন, ইমেইল পাঠানোসহ কম্পিউটারের যাবতীয় অনলাইন কাজ করা হয়।</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>আপনাদের ঠিকানা কোথায়?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">ইসলাম মেডিকেল এন্ড ই-সেন্টার, গাজি মাহমুদ চৌরাস্তা, নিশান বাড়িয়া, বরগুনা সদর, বরগুনা।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FOOTER (Lorne Coral Footer with Overlapping Arch Portrait) -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-script">সেবার মান ও বিশ্বস্ততাই আমাদের পরিচয়।</p>
+          <p style="font-size:15px; opacity:0.86; margin:0; max-width:300px;">
+            মেডিকেল, ফটোকপি, অনলাইন সেবা, ছবি তোলা-প্রিন্ট ও কম্পিউটার কাস্টমাইজেশনের জন্য আজই যোগাযোগ করুন।
+          </p>
+          <div class="footer-brand-row">
+            <div class="footer-sig-plate">
+              <img src="./assets/signature.jpg" loading="lazy" decoding="async" alt="R. Amin Signature" />
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-arch-wrap">
+          <div class="footer-arch arch-frame">
+            <img src="./assets/ruhul-amin-portrait.jpg" alt="রুহুল আমিন" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
+        <div class="footer-contact">
+          <span class="footer-kicker">যোগাযোগ করুন ↘</span>
+          <a href="mailto:islammadical.306@gmail.com" class="footer-link">islammadical.306@gmail.com</a>
+          <a href="tel:01719565306" class="footer-link">01719565306 (WhatsApp)</a>
+          <div class="footer-address">
+            গাজি মাহমুদ চৌরাস্তা, নিশান বাড়িয়া<br />
+            বরগুনা সদর, বরগুনা
+          </div>
+
+          <div class="footer-qr-wrap">
+            <div class="qr-card" style="padding:7px; border-color:var(--footer-border);">
+              <img src="./assets/qr-code.png" loading="lazy" decoding="async" alt="QR কোড" style="width:92px; height:92px;" />
+              <span class="qr-label" style="font-size:11px;">স্ক্যান করুন</span>
+            </div>
+            <a href="https://wa.me/8801719565306" target="_blank" rel="noopener noreferrer" class="stamp-badge footer-stamp" style="margin-top:0;" title="WhatsApp-এ যোগাযোগ করুন">
+            <svg class="spin-ring" viewBox="0 0 120 120">
+              <defs>
+                <path id="footerStampPath" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="currentColor" font-size="11.2" font-weight="700" letter-spacing="1.8">
+                <textPath href="#footerStampPath">হোয়াটসঅ্যাপে যোগাযোগ • দ্রুত সেবা • </textPath>
+              </text>
+            </svg>
+            <span class="stamp-center">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="footerYear">2026</span> ইসলাম মেডিকেল এন্ড ই-সেন্টার — রুহুল আমিন</div>
+        <div class="footer-nav">
+          <a href="#work">বিশেষ সেবা</a>
+          <a href="#about">পরিচিতি</a>
+          <a href="#services">সকল সার্ভিস</a>
+          <a href="#guides">গাইড</a>
+        </div>
+        <div>
+          <a href="https://wa.me/8801719565306" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Request Modal -->
+  <div id="serviceModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" type="button" aria-label="বন্ধ করুন">✕</button>
+      <span class="section-kicker" style="margin-bottom:4px;">সেবার অনুরোধ ↘</span>
+      <h3 id="modalTitle" style="margin:0 0 16px; font-size:26px;">ইসলাম মেডিকেল এন্ড ই-সেন্টার</h3>
+      <form id="serviceForm">
+        <div class="form-group">
+          <label class="form-label" for="reqService">সেবা নির্বাচন করুন</label>
+          <select id="reqService" class="form-select">
+            <option value="মেডিকেল সার্ভিস">মেডিকেল সার্ভিস</option>
+            <option value="ফটোকপি">ফটোকপি</option>
+            <option value="কম্পিউটারের যাবতীয় কাজ">কম্পিউটারের যাবতীয় কাজ</option>
+            <option value="অনলাইন সেবা">অনলাইন সেবা</option>
+            <option value="ছবি তোলা">ছবি তোলা</option>
+            <option value="ছবি প্রিন্ট">ছবি প্রিন্ট</option>
+            <option value="যেকোনো কম্পিউটার কাস্টমাইজ">যেকোনো কম্পিউটার কাস্টমাইজ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reqName">আপনার নাম</label>
+          <input id="reqName" class="form-input" type="text" placeholder="যেমন: মো. করিম" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reqNote">কাজের বিবরণ</label>
+          <textarea id="reqNote" class="form-textarea" rows="3" placeholder="সংক্ষেপে লিখুন আপনার কী প্রয়োজন..."></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+          <button type="submit" class="btn-solid" style="flex:1; justify-content:center;">WhatsApp-এ পাঠান ↗</button>
+          <button type="button" id="sendEmailBtn" class="btn-outline" style="justify-content:center;">ইমেইল করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button id="articleClose" class="modal-close" type="button" aria-label="বন্ধ করুন">✕</button>
+      <div id="articleMeta" class="section-kicker" style="margin-bottom:6px;"></div>
+      <h3 id="articleTitle" style="margin:0 0 14px; font-size:26px; line-height:1.3;"></h3>
+      <p id="articleBody" class="text-muted" style="font-size:16px; line-height:1.75; margin:0 0 22px;"></p>
+      <button type="button" class="btn-solid" id="articleOrderBtn">এই সেবার জন্য যোগাযোগ করুন ↗</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status"></div>
+
+
+  <!-- AI Assistant Chatbot Widget -->
+  <div id="aiBotRoot" class="ai-bot-root">
+    <button id="aiBotToggle" class="ai-bot-fab" type="button" aria-label="এআই সহকারীর সাথে কথা বলুন" aria-expanded="false">
+      <span class="ai-fab-pulse" aria-hidden="true"></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"></path>
+        <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+      </svg>
+      <span class="ai-fab-label">AI সহকারী</span>
+    </button>
+
+    <section id="aiChatPanel" class="ai-chat-panel" role="dialog" aria-modal="false" aria-label="ইসলাম মেডিকেল এন্ড ই-সেন্টার এআই সহকারী" aria-hidden="true">
+      <header class="ai-chat-header">
+        <div class="ai-chat-identity">
+          <div class="ai-avatar" aria-hidden="true">AI</div>
+          <div>
+            <div class="ai-chat-title">ইমেক এআই সহকারী</div>
+            <div class="ai-chat-status">
+              <span class="ai-status-dot" aria-hidden="true"></span>
+              <span id="aiModeBadge">অনলাইন • তাৎক্ষণিক সহায়তা</span>
+            </div>
+          </div>
+        </div>
+        <div class="ai-chat-actions">
+          <button id="aiResetBtn" class="ai-hdr-btn" type="button" title="নতুন চ্যাট" aria-label="নতুন চ্যাট শুরু করুন">↻</button>
+          <button id="aiCloseBtn" class="ai-hdr-btn" type="button" title="বন্ধ করুন" aria-label="চ্যাট বন্ধ করুন">✕</button>
+        </div>
+      </header>
+
+      <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+
+      <div id="aiQuickChips" class="ai-quick-chips" aria-label="দ্রুত প্রশ্ন">
+        <button type="button" class="ai-chip" data-prompt="আপনাদের সকল সেবা কী কী?">📋 সকল সেবা</button>
+        <button type="button" class="ai-chip" data-prompt="পাসপোর্ট ও অনলাইন আবেদনের ছবির মাপ কী?">📷 ছবির মাপ</button>
+        <button type="button" class="ai-chip" data-prompt="বাজেট অনুযায়ী কম্পিউটার কাস্টমাইজ করতে চাই">💻 পিসি বিল্ড</button>
+        <button type="button" class="ai-chip" data-prompt="WhatsApp-এ ফাইল পাঠিয়ে প্রিন্ট করবো কীভাবে?">📱 WhatsApp প্রিন্ট</button>
+        <button type="button" class="ai-chip" data-prompt="আপনাদের ঠিকানা ও যোগাযোগ নম্বর কী?">📍 ঠিকানা</button>
+      </div>
+
+      <form id="aiChatForm" class="ai-input-row">
+        <input id="aiChatInput" class="ai-input" type="text" placeholder="আপনার প্রশ্ন লিখুন (যেমন: ছবি প্রিন্ট, আবেদন, পিসি)..." autocomplete="off" maxlength="500" />
+        <button id="aiSendBtn" class="ai-send-btn" type="submit" aria-label="পাঠান">↗</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="./script.js" defer></script>
+  <script src="./ai-bot.js" defer></script>
 </body>
 </html>

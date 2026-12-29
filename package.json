@@ -1,0 +1,11 @@
+{
+  "name": "islam-medical-e-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ইসলাম মেডিকেল এন্ড ই-সেন্টার — রুহুল আমিন, বরগুনা সদর",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  }
+}

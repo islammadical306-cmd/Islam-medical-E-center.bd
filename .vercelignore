@@ -1,0 +1,7 @@
+.git
+.vercel
+.env
+.env.local
+.env.example
+README.txt
+node_modules
