@@ -2074,3 +2074,32 @@ body, .site-header, .work-card, .systems-box, .ba-card, .journal-card, .modal-bo
     height: min(74vh, 540px);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-glow,
+  .hero-disc,
+  .hero-wordmark .wm-line,
+  .hero-script,
+  .hero-cta-row,
+  .hero-right,
+  .hero-right .stamp-badge,
+  .liquid-float-word,
+  .liquid-bubble,
+  .liquid-glass-sheen,
+  .stamp-badge svg.spin-ring,
+  .ai-fab-pulse {
+    animation: none !important;
+  }
+  .page-glass-rain-canvas,
+  .hero-rain-canvas {
+    display: none !important;
+  }
+  .work-card .work-img-box,
+  .about-img-wrap .about-img-inner,
+  .journal-card .journal-img,
+  .section-head::after {
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
