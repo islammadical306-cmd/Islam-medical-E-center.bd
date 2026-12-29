@@ -108,6 +108,25 @@
             }
           });
           actRow.appendChild(btn);
+        } else if (act.type === 'qr') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-act-btn';
+          btn.textContent = act.label;
+          btn.addEventListener('click', () => {
+            if (typeof window.imecOpenQrModal === 'function') {
+              window.imecOpenQrModal();
+            }
+          });
+          actRow.appendChild(btn);
+        } else if (act.type === 'link') {
+          const a = document.createElement('a');
+          a.className = 'ai-act-btn';
+          a.href = act.payload || 'https://biddagriha.vercel.app';
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = act.label;
+          actRow.appendChild(a);
         }
       });
       wrapper.appendChild(actRow);
@@ -279,6 +298,33 @@
         actions: [
           { type: 'call', label: `কল করুন: ${PHONE}` },
           { type: 'whatsapp', label: 'WhatsApp চ্যাট ↗' }
+        ]
+      };
+    }
+
+    if (q.includes('বিদ্যাগৃহ') || q.includes('biddagriha') || q.includes('প্রোমোট') || q.includes('promo')) {
+      return {
+        reply:
+          '**প্রোমোটেড প্রতিষ্ঠান: বিদ্যাগৃহ (Biddagriha)**\n' +
+          'বিদ্যাগৃহ হলো ইসলাম মেডিকেল এন্ড ই-সেন্টারের প্রোমোটেড শিক্ষা ও ডিজিটাল সহযোগী প্রতিষ্ঠান।\n\n' +
+          '- বিদ্যাগৃহ ও আমাদের সকল সেবার পেমেন্ট **সকল ব্যাংক থেকে বাংলাকিউআর (BanglaQR)**-এর মাধ্যমে গ্রহণ করা হয়।',
+        actions: [
+          { type: 'link', label: 'বিদ্যাগৃহ ভিজিট করুন ↗', payload: 'https://biddagriha.vercel.app' },
+          { type: 'qr', label: 'BanglaQR কোড দেখুন ↗' }
+        ]
+      };
+    }
+
+    if (q.includes('বাংলাকিউআর') || q.includes('banglaqr') || q.includes('qr') || q.includes('কিউআর') || q.includes('ব্যাংক') || q.includes('bank') || q.includes('পেমেন্ট') || q.includes('payment') || q.includes('বিকাশ') || q.includes('bkash') || q.includes('নগদ') || q.includes('nagad') || q.includes('রকেট')) {
+      return {
+        reply:
+          '**সকল ব্যাংক থেকে বাংলাকিউআর (BanglaQR) পেমেন্ট সুবিধা:**\n' +
+          '- বাংলাদেশের যেকোনো তফসিলি ব্যাংকের অ্যাপ (**CellFin, NexusPay, Citytouch, Skybanking, Astha** ইত্যাদি)\n' +
+          '- এবং **bKash, Nagad, Rocket, Upay** থেকে একই বাংলাকিউআর স্ক্যান করে তাৎক্ষণিক পেমেন্ট করতে পারবেন।\n\n' +
+          'ইসলাম মেডিকেল এন্ড ই-সেন্টার ও প্রোমোটেড **বিদ্যাগৃহ**-এর পেমেন্ট এই QR কোডে নেওয়া হয়।',
+        actions: [
+          { type: 'qr', label: 'BanglaQR কোড বড় করে দেখুন ↗' },
+          { type: 'whatsapp', label: 'পেমেন্ট স্লিপ পাঠান ↗', payload: 'আসসালামুয়ালাইকুম, আমি বাংলাকিউআর (BanglaQR) পেমেন্ট সম্পন্ন করেছি।' }
         ]
       };
     }

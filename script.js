@@ -944,11 +944,44 @@
   const footerYearEl = document.getElementById('footerYear');
   if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
 
+  // BanglaQR Payment Modal
+  const qrModal = document.getElementById('qrModal');
+  const qrModalClose = document.getElementById('qrModalClose');
+  const openQrModalBtn = document.getElementById('openQrModalBtn');
+  const openQrCardBtn = document.getElementById('openQrCardBtn');
+  const qrCopyPhoneBtn = document.getElementById('qrCopyPhoneBtn');
+
+  function openQrModal() {
+    if (!qrModal) return;
+    qrModal.classList.add('open');
+    qrModal.setAttribute('aria-hidden', 'false');
+  }
+  function closeQrModal() {
+    if (!qrModal) return;
+    qrModal.classList.remove('open');
+    qrModal.setAttribute('aria-hidden', 'true');
+  }
+  if (openQrModalBtn) openQrModalBtn.addEventListener('click', openQrModal);
+  if (openQrCardBtn) openQrCardBtn.addEventListener('click', openQrModal);
+  if (qrModalClose) qrModalClose.addEventListener('click', closeQrModal);
+  if (qrModal) qrModal.addEventListener('click', (e) => { if (e.target === qrModal) closeQrModal(); });
+  if (qrCopyPhoneBtn) {
+    qrCopyPhoneBtn.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PHONE).then(() => showToast('নম্বর কপি হয়েছে: ' + PHONE)).catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    });
+  }
+  window.imecOpenQrModal = openQrModal;
+
   // Escape key closes open overlays
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (serviceModal.classList.contains('open')) closeServiceModal();
     if (articleModal.classList.contains('open')) closeArticle();
+    if (qrModal && qrModal.classList.contains('open')) closeQrModal();
     if (drawer.classList.contains('open')) closeDrawer();
   });
 })();
