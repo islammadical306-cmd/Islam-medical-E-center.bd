@@ -135,6 +135,13 @@
   const heroPortrait = document.getElementById('heroPortrait');
 
   const scrollHint = document.getElementById('scrollHint');
+  const pageGlassCanvas = document.getElementById('pageGlassRainCanvas');
+  const aboutParallaxImg = document.querySelector('.about-img-inner img');
+  const footerArchImg = document.querySelector('.footer-arch img');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let heroSpreadPx = 0;
+  let isPageGlassActive = false;
 
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
   function smoothstep(a, b, x) {
@@ -150,26 +157,45 @@
     // Hide scroll hint as soon as user starts scrolling
     if (scrollHint) scrollHint.style.opacity = (1 - smoothstep(0.0, 0.14, p)).toFixed(3);
 
-    // Giant Bengali Name: full brightness first, then smoothly scales & softens as portrait arrives
-    const nameScale = 1 + p * 0.16;
+    // Giant Bengali Name: Lorne-style outward parting + scale & fade as portrait arrives
+    const nameScale = 1 + p * 0.18;
     const nameFade = 1 - smoothstep(0.28, 0.72, p) * 0.76 - smoothstep(0.72, 1.0, p) * 0.24;
-    const nameY = -p * 42;
+    const nameY = -p * 44;
+    heroSpreadPx = smoothstep(0.06, 0.9, p) * Math.min(96, window.innerWidth * 0.08);
     wordmarkWrap.style.transform = `translateY(${nameY.toFixed(1)}px) scale(${nameScale.toFixed(3)})`;
     wordmarkWrap.style.opacity = Math.max(0, nameFade).toFixed(3);
 
-    // Frameless Waist-Up Portrait:
-    // 0.00 - 0.16: hidden (only giant name + rain visible)
-    // 0.16 - 0.44: smoothly fades IN and glides up
-    // 0.44 - 0.66: fully visible, floating gently
-    // 0.66 - 0.96: smoothly fades OUT and drifts softly up
+    // Frameless Waist-Up Portrait (Lorne zoom + smooth fade in/out)
     const fadeIn = smoothstep(0.14, 0.44, p);
     const fadeOut = 1 - smoothstep(0.66, 0.96, p);
     const portraitOpacity = fadeIn * fadeOut;
     const portraitY = (1 - fadeIn) * 85 - smoothstep(0.66, 1.0, p) * 58;
-    const portraitScale = 0.93 + fadeIn * 0.07 - smoothstep(0.66, 1.0, p) * 0.04;
+    const portraitScale = 0.94 + fadeIn * 0.09 - smoothstep(0.66, 1.0, p) * 0.04;
 
     heroPortrait.style.opacity = portraitOpacity.toFixed(3);
     heroPortrait.style.transform = `translateY(${portraitY.toFixed(1)}px) scale(${portraitScale.toFixed(3)})`;
+
+    // Enable top-glass raindrops across the entire page EXCEPT the Hero section
+    const heroExitY = heroSection.offsetTop + heroSection.offsetHeight - window.innerHeight * 0.55;
+    const nextGlassActive = window.scrollY >= Math.max(120, heroExitY);
+    if (pageGlassCanvas && nextGlassActive !== isPageGlassActive) {
+      isPageGlassActive = nextGlassActive;
+      pageGlassCanvas.classList.toggle('active', isPageGlassActive);
+    }
+
+    // Subtle Lorne-style image parallax below hero
+    if (!prefersReducedMotion) {
+      const vh = window.innerHeight || 800;
+      [aboutParallaxImg, footerArchImg].forEach((img) => {
+        if (!img) return;
+        const rect = img.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const progress = (vh - rect.top) / (vh + rect.height);
+          const shift = (progress - 0.5) * 18;
+          img.style.transform = `scale(1.06) translateY(${shift.toFixed(1)}px)`;
+        }
+      });
+    }
   }
 
   updateHeroChoreography();
@@ -186,19 +212,21 @@
   }, { passive: true });
   window.addEventListener('resize', updateHeroChoreography);
 
-  // Hero Rain Drops + Water Ripple Wave on Bengali Name
+  // Hero Realistic Multi-Layer Rain + Water-Liquid Flow & Rivulets on Bengali Name
   const rainCanvas = document.getElementById('heroRainCanvas');
   const waveTurb = document.getElementById('waveTurb');
   const waveDisp = document.getElementById('waveDisp');
-  if (rainCanvas && heroSection && wordmark) {
+  if (rainCanvas && heroSection && wordmark && !prefersReducedMotion) {
     const ctx = rainCanvas.getContext('2d');
     let rW = 0, rH = 0, dpr = 1;
     let drops = [];
     let ripples = [];
     let splashes = [];
+    let rivulets = [];
     let waveEnergy = 0;
     let wavePhase = 0;
     let swayAmp = 0;
+    let windPhase = 0;
     let rafId = null;
 
     function resizeRain() {
@@ -212,55 +240,78 @@
     }
 
     function spawnDrop(randomY) {
+      const layer = Math.random() < 0.45 ? 0 : (Math.random() < 0.72 ? 1 : 2);
+      const depthScale = layer === 0 ? 0.62 : (layer === 1 ? 1.0 : 1.38);
       return {
-        x: Math.random() * (rW + 120) - 60,
-        y: randomY ? Math.random() * rH : -20 - Math.random() * 140,
-        len: 14 + Math.random() * 20,
-        speed: 5.5 + Math.random() * 5.2,
-        drift: -0.9 - Math.random() * 0.7,
-        alpha: 0.22 + Math.random() * 0.36,
+        layer,
+        x: Math.random() * (rW + 180) - 90,
+        y: randomY ? Math.random() * rH : -24 - Math.random() * 180,
+        len: (12 + Math.random() * 18) * depthScale,
+        speed: (5.2 + Math.random() * 4.5) * depthScale,
+        drift: (-0.85 - Math.random() * 0.55) * depthScale,
+        width: layer === 0 ? 0.75 : (layer === 1 ? 1.1 : 1.55),
+        alpha: layer === 0 ? (0.12 + Math.random() * 0.16) : (layer === 1 ? (0.24 + Math.random() * 0.24) : (0.34 + Math.random() * 0.28)),
         hitWord: false
       };
     }
 
     function initDrops() {
       drops = [];
-      const count = Math.min(95, Math.max(42, Math.floor(rW / 14)));
+      const count = Math.min(140, Math.max(60, Math.floor(rW / 9.5)));
       for (let i = 0; i < count; i++) drops.push(spawnDrop(true));
     }
 
     function triggerSplash(x, y, isNameHit) {
       ripples.push({
         x, y,
-        rx: 3,
-        ry: 1.5,
-        maxR: isNameHit ? 48 + Math.random() * 26 : 26 + Math.random() * 16,
-        alpha: isNameHit ? 0.68 : 0.36,
-        speed: isNameHit ? 1.55 : 1.1
+        rx: 2.5,
+        ry: 1.2,
+        maxR: isNameHit ? 42 + Math.random() * 26 : 22 + Math.random() * 14,
+        alpha: isNameHit ? 0.65 : 0.34,
+        speed: isNameHit ? 1.45 : 1.05
       });
-      const pCount = isNameHit ? 4 : 2;
+      const pCount = isNameHit ? 5 : 2;
       for (let i = 0; i < pCount; i++) {
-        const ang = -Math.PI * (0.2 + Math.random() * 0.6);
-        const spd = (isNameHit ? 1.8 : 1.1) + Math.random() * 2.1;
+        const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+        const spd = (isNameHit ? 1.6 : 0.9) + Math.random() * 2.2;
         splashes.push({
           x, y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
           life: 1,
-          size: isNameHit ? 1.8 + Math.random() * 1.4 : 1.2
+          size: isNameHit ? 1.4 + Math.random() * 1.4 : 1.0
         });
       }
       if (isNameHit) {
-        waveEnergy = Math.min(18, waveEnergy + 3.2);
-        swayAmp = Math.min(7.5, swayAmp + 1.4);
+        waveEnergy = Math.min(16, waveEnergy + 2.6);
+        swayAmp = Math.min(6.5, swayAmp + 1.1);
+        if (rivulets.length < 24 && Math.random() < 0.42) {
+          rivulets.push({
+            x, y,
+            vy: 0.25 + Math.random() * 0.55,
+            r: 1.8 + Math.random() * 1.8,
+            wobble: Math.random() * Math.PI * 2,
+            life: 1,
+            trail: [{ x, y }]
+          });
+        }
       }
     }
 
     function drawRain() {
+      if (document.hidden || window.scrollY > heroSection.offsetHeight + 80) {
+        rafId = requestAnimationFrame(drawRain);
+        return;
+      }
+
       ctx.clearRect(0, 0, rW, rH);
       const isLight = htmlEl.getAttribute('data-theme') === 'light';
-      const dropRgb = isLight ? '184, 90, 74' : '234, 211, 200';
+      const dropRgb = isLight ? '160, 74, 59' : '234, 211, 200';
       const rippleRgb = isLight ? '184, 90, 74' : '225, 139, 124';
+      const glintRgb = isLight ? '255, 255, 255' : '255, 245, 240';
+
+      windPhase += 0.015;
+      const windGust = Math.sin(windPhase) * 0.35;
 
       // Wordmark hit box relative to hero section
       const hRect = heroSection.getBoundingClientRect();
@@ -270,81 +321,116 @@
       const wy1 = wRect.top - hRect.top + wRect.height * 0.08;
       const wy2 = wRect.bottom - hRect.top - wRect.height * 0.08;
 
-      // Update & draw falling raindrops
-      ctx.lineWidth = 1.15;
       ctx.lineCap = 'round';
       for (let i = 0; i < drops.length; i++) {
         const d = drops[i];
-        d.x += d.drift;
+        const dx = d.drift + windGust * (d.layer === 0 ? 0.5 : 1);
+        d.x += dx;
         d.y += d.speed;
 
-        ctx.strokeStyle = `rgba(${dropRgb}, ${d.alpha.toFixed(3)})`;
+        const grad = ctx.createLinearGradient(d.x, d.y, d.x - dx * 2.2, d.y - d.len);
+        grad.addColorStop(0, `rgba(${dropRgb}, ${d.alpha.toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${dropRgb}, 0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = d.width;
         ctx.beginPath();
         ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - d.drift * 2.1, d.y - d.len);
+        ctx.lineTo(d.x - dx * 2.2, d.y - d.len);
         ctx.stroke();
 
-        // Check hit on Bengali wordmark -> water ripple + sway
-        if (!d.hitWord && d.x >= wx1 && d.x <= wx2 && d.y >= wy1 && d.y <= wy2 && Math.random() < 0.065) {
+        // Check hit on Bengali wordmark -> realistic liquid ripple & rivulet
+        if (d.layer > 0 && !d.hitWord && d.x >= wx1 && d.x <= wx2 && d.y >= wy1 && d.y <= wy2 && Math.random() < 0.055) {
           d.hitWord = true;
           triggerSplash(d.x, d.y, true);
         }
 
         if (d.y > rH - 8) {
-          if (Math.random() < 0.25) triggerSplash(d.x, rH - 6, false);
+          if (d.layer === 2 && Math.random() < 0.22) triggerSplash(d.x, rH - 6, false);
           drops[i] = spawnDrop(false);
         }
+      }
+
+      // Sliding water rivulets with glowing beads
+      for (let i = rivulets.length - 1; i >= 0; i--) {
+        const rv = rivulets[i];
+        rv.wobble += 0.14;
+        rv.vy = Math.min(3.8, rv.vy + 0.045);
+        rv.x += Math.sin(rv.wobble) * 0.42;
+        rv.y += rv.vy;
+        rv.life -= 0.011;
+        rv.trail.push({ x: rv.x, y: rv.y });
+        if (rv.trail.length > 14) rv.trail.shift();
+
+        if (rv.life <= 0 || rv.y > rH - 12) {
+          rivulets.splice(i, 1);
+          continue;
+        }
+
+        ctx.strokeStyle = `rgba(${rippleRgb}, ${(rv.life * 0.34).toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.8, rv.r * 0.55);
+        ctx.beginPath();
+        rv.trail.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(${glintRgb}, ${(rv.life * 0.65).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(rv.x, rv.y, rv.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       // Expanding water ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         rp.rx += rp.speed;
-        rp.ry += rp.speed * 0.42;
-        rp.alpha -= 0.017;
+        rp.ry += rp.speed * 0.4;
+        rp.alpha -= 0.016;
         if (rp.alpha <= 0 || rp.rx > rp.maxR) {
           ripples.splice(i, 1);
           continue;
         }
         ctx.strokeStyle = `rgba(${rippleRgb}, ${rp.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.3;
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
         ctx.ellipse(rp.x, rp.y, rp.rx, rp.ry, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Splash droplets
+      // Splash micro-droplets
       for (let i = splashes.length - 1; i >= 0; i--) {
         const sp = splashes[i];
         sp.x += sp.vx;
         sp.y += sp.vy;
-        sp.vy += 0.14;
-        sp.life -= 0.04;
+        sp.vy += 0.15;
+        sp.life -= 0.042;
         if (sp.life <= 0) {
           splashes.splice(i, 1);
           continue;
         }
-        ctx.fillStyle = `rgba(${rippleRgb}, ${(sp.life * 0.72).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${glintRgb}, ${(sp.life * 0.72).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Gentle water-wave distortion & sway on Bengali wordmark
-      wavePhase += 0.048;
-      waveEnergy *= 0.962;
-      swayAmp *= 0.965;
-      const totalScale = 2.2 + waveEnergy;
+      // Organic water-liquid ripple & fluid sway on Bengali wordmark
+      wavePhase += 0.042;
+      waveEnergy *= 0.964;
+      swayAmp *= 0.968;
+      const totalScale = 2.8 + waveEnergy;
       if (waveTurb && waveDisp) {
-        const fx = (0.011 + Math.sin(wavePhase) * 0.002).toFixed(4);
-        const fy = (0.032 + Math.cos(wavePhase * 1.15) * 0.006).toFixed(4);
+        const fx = (0.01 + Math.sin(wavePhase) * 0.0024).toFixed(4);
+        const fy = (0.034 + Math.cos(wavePhase * 1.15) * 0.0065).toFixed(4);
         waveTurb.setAttribute('baseFrequency', `${fx} ${fy}`);
         waveDisp.setAttribute('scale', totalScale.toFixed(2));
       }
-      const sway1Y = Math.sin(wavePhase * 1.2) * (1.8 + swayAmp * 0.65);
-      const sway1X = Math.cos(wavePhase * 0.85) * (1.2 + swayAmp * 0.4);
-      const sway2Y = Math.sin(wavePhase * 1.2 + 1.3) * (1.8 + swayAmp * 0.65);
-      const sway2X = Math.cos(wavePhase * 0.85 + 1.3) * (1.2 + swayAmp * 0.4);
+      const sway1Y = Math.sin(wavePhase * 1.15) * (1.8 + swayAmp * 0.6);
+      const sway1X = Math.cos(wavePhase * 0.8) * (1.2 + swayAmp * 0.4) - heroSpreadPx;
+      const sway2Y = Math.sin(wavePhase * 1.15 + 1.35) * (1.8 + swayAmp * 0.6);
+      const sway2X = Math.cos(wavePhase * 0.8 + 1.35) * (1.2 + swayAmp * 0.4) + heroSpreadPx;
       if (wmLine1) wmLine1.style.transform = `translate(${sway1X.toFixed(2)}px, ${sway1Y.toFixed(2)}px)`;
       if (wmLine2) wmLine2.style.transform = `translate(${sway2X.toFixed(2)}px, ${sway2Y.toFixed(2)}px)`;
 
@@ -358,9 +444,202 @@
     rafId = requestAnimationFrame(drawRain);
   }
 
+  // Full-Page Top-Glass Falling Raindrops (Active Across Entire Page EXCEPT Hero)
+  if (pageGlassCanvas && !prefersReducedMotion) {
+    const gCtx = pageGlassCanvas.getContext('2d');
+    let gW = 0, gH = 0, gDpr = 1;
+    let glassDrops = [];
+    let glassTrails = [];
+    let impactRings = [];
+
+    function resizeGlassRain() {
+      gDpr = Math.min(window.devicePixelRatio || 1, 2);
+      gW = Math.max(1, window.innerWidth);
+      gH = Math.max(1, window.innerHeight);
+      pageGlassCanvas.width = Math.round(gW * gDpr);
+      pageGlassCanvas.height = Math.round(gH * gDpr);
+      gCtx.setTransform(gDpr, 0, 0, gDpr, 0, 0);
+    }
+
+    function createGlassDrop(initial) {
+      const r = 1.4 + Math.pow(Math.random(), 1.8) * 4.6;
+      const canSlide = r > 3.7 && Math.random() < 0.62;
+      return {
+        x: Math.random() * gW,
+        y: initial ? Math.random() * gH : Math.random() * (gH * 0.85),
+        r,
+        vx: 0,
+        vy: 0,
+        sliding: canSlide && initial && Math.random() < 0.35,
+        canSlide,
+        wobble: Math.random() * Math.PI * 2,
+        age: initial ? Math.random() * 140 : 0,
+        maxAge: 220 + Math.random() * 260,
+        alpha: 0
+      };
+    }
+
+    function initGlassDrops() {
+      glassDrops = [];
+      const count = Math.min(68, Math.max(28, Math.floor((gW * gH) / 24000)));
+      for (let i = 0; i < count; i++) {
+        glassDrops.push(createGlassDrop(true));
+      }
+    }
+
+    function drawGlassDroplet(d, isLight) {
+      const a = d.alpha;
+      if (a <= 0.01) return;
+
+      const stretch = d.sliding ? 1.28 : 1.04;
+      const rx = d.r;
+      const ry = d.r * stretch;
+
+      // Outer subtle shadow crescent (gives 3D lens depth on top glass)
+      gCtx.save();
+      gCtx.translate(d.x, d.y);
+
+      const bodyGrad = gCtx.createRadialGradient(-rx * 0.32, -ry * 0.35, rx * 0.1, 0, 0, ry * 1.1);
+      if (isLight) {
+        bodyGrad.addColorStop(0, `rgba(255, 255, 255, ${(a * 0.82).toFixed(3)})`);
+        bodyGrad.addColorStop(0.55, `rgba(184, 90, 74, ${(a * 0.16).toFixed(3)})`);
+        bodyGrad.addColorStop(1, `rgba(85, 32, 24, ${(a * 0.28).toFixed(3)})`);
+      } else {
+        bodyGrad.addColorStop(0, `rgba(255, 245, 242, ${(a * 0.56).toFixed(3)})`);
+        bodyGrad.addColorStop(0.55, `rgba(225, 139, 124, ${(a * 0.16).toFixed(3)})`);
+        bodyGrad.addColorStop(1, `rgba(15, 6, 8, ${(a * 0.36).toFixed(3)})`);
+      }
+
+      gCtx.fillStyle = bodyGrad;
+      gCtx.beginPath();
+      gCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      gCtx.fill();
+
+      // Thin glass rim
+      gCtx.strokeStyle = isLight
+        ? `rgba(184, 90, 74, ${(a * 0.32).toFixed(3)})`
+        : `rgba(234, 211, 200, ${(a * 0.34).toFixed(3)})`;
+      gCtx.lineWidth = 0.7;
+      gCtx.stroke();
+
+      // Crisp specular highlight bead on top-left of droplet
+      if (rx > 1.7) {
+        gCtx.fillStyle = `rgba(255, 255, 255, ${(a * 0.82).toFixed(3)})`;
+        gCtx.beginPath();
+        gCtx.arc(-rx * 0.34, -ry * 0.34, Math.max(0.65, rx * 0.24), 0, Math.PI * 2);
+        gCtx.fill();
+      }
+
+      gCtx.restore();
+    }
+
+    function drawPageGlassRain() {
+      if (!isPageGlassActive || document.hidden) {
+        requestAnimationFrame(drawPageGlassRain);
+        return;
+      }
+
+      gCtx.clearRect(0, 0, gW, gH);
+      const isLight = htmlEl.getAttribute('data-theme') === 'light';
+
+      // Periodic new raindrops hitting the top glass pane
+      if (Math.random() < 0.14 && glassDrops.length < 78) {
+        const nd = createGlassDrop(false);
+        glassDrops.push(nd);
+        impactRings.push({ x: nd.x, y: nd.y, r: nd.r * 0.8, maxR: nd.r * 3.8 + 8, alpha: 0.42 });
+      }
+
+      // Impact rings when drops strike the glass
+      for (let i = impactRings.length - 1; i >= 0; i--) {
+        const ir = impactRings[i];
+        ir.r += 0.95;
+        ir.alpha -= 0.025;
+        if (ir.alpha <= 0 || ir.r > ir.maxR) {
+          impactRings.splice(i, 1);
+          continue;
+        }
+        gCtx.strokeStyle = isLight
+          ? `rgba(184, 90, 74, ${ir.alpha.toFixed(3)})`
+          : `rgba(234, 211, 200, ${ir.alpha.toFixed(3)})`;
+        gCtx.lineWidth = 0.85;
+        gCtx.beginPath();
+        gCtx.arc(ir.x, ir.y, ir.r, 0, Math.PI * 2);
+        gCtx.stroke();
+      }
+
+      // Micro-bead trails left behind by sliding drops
+      for (let i = glassTrails.length - 1; i >= 0; i--) {
+        const tr = glassTrails[i];
+        tr.alpha -= 0.0042;
+        if (tr.alpha <= 0) {
+          glassTrails.splice(i, 1);
+          continue;
+        }
+        drawGlassDroplet(tr, isLight);
+      }
+
+      // Update & draw glass droplets
+      for (let i = glassDrops.length - 1; i >= 0; i--) {
+        const d = glassDrops[i];
+        d.age += 1;
+
+        const fadeIn = Math.min(1, d.age / 16);
+        const fadeOut = d.age > d.maxAge - 45 ? Math.max(0, (d.maxAge - d.age) / 45) : 1;
+        d.alpha = 0.68 * fadeIn * fadeOut;
+
+        // Larger droplets start trickling down glass due to gravity
+        if (d.canSlide && !d.sliding && d.age > 35 && Math.random() < 0.02) {
+          d.sliding = true;
+          d.vy = 0.35 + Math.random() * 0.45;
+        }
+
+        if (d.sliding) {
+          d.wobble += 0.12;
+          // Stick-slip surface tension effect
+          if (Math.random() < 0.03) d.vy *= 0.45;
+          d.vy = Math.min(2.6, d.vy + 0.035);
+          d.vx = Math.sin(d.wobble) * 0.32;
+          d.x += d.vx;
+          d.y += d.vy;
+
+          if (Math.random() < 0.28 && glassTrails.length < 140) {
+            glassTrails.push({
+              x: d.x + (Math.random() - 0.5) * 1.6,
+              y: d.y - d.r * 0.8,
+              r: Math.max(0.75, d.r * (0.22 + Math.random() * 0.16)),
+              sliding: false,
+              alpha: d.alpha * 0.72
+            });
+          }
+        }
+
+        drawGlassDroplet(d, isLight);
+
+        if (d.age >= d.maxAge || d.y > gH + 16) {
+          glassDrops[i] = createGlassDrop(false);
+          impactRings.push({
+            x: glassDrops[i].x,
+            y: glassDrops[i].y,
+            r: glassDrops[i].r * 0.7,
+            maxR: glassDrops[i].r * 3.4 + 6,
+            alpha: 0.36
+          });
+        }
+      }
+
+      requestAnimationFrame(drawPageGlassRain);
+    }
+
+    resizeGlassRain();
+    initGlassDrops();
+    window.addEventListener('resize', () => { resizeGlassRain(); initGlassDrops(); });
+    requestAnimationFrame(drawPageGlassRain);
+  }
+
   // Post-Hero Transparent Water-Liquid Rising Words & Bubbles
   const liquidBackdrop = document.getElementById('liquidBackdrop');
   const liquidTurb = document.getElementById('liquidTurb');
+  const liquidDisp = document.getElementById('liquidDisp');
   if (liquidBackdrop) {
     const fragments = [
       { text: 'ইসলাম', left: '4%', size: 'clamp(28px, 4.2vw, 56px)', dur: 9.5, delay: 0 },
@@ -383,25 +662,28 @@
       liquidBackdrop.appendChild(el);
     });
 
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 22; i++) {
       const b = document.createElement('span');
       b.className = 'liquid-bubble';
       const sz = 10 + Math.random() * 28;
       b.style.width = sz + 'px';
       b.style.height = sz + 'px';
       b.style.left = (Math.random() * 94 + 2) + '%';
-      b.style.animationDuration = (7 + Math.random() * 7) + 's';
+      b.style.animationDuration = (6.5 + Math.random() * 7) + 's';
       b.style.animationDelay = (-Math.random() * 10) + 's';
       liquidBackdrop.appendChild(b);
     }
 
-    if (liquidTurb) {
+    if (liquidTurb && !prefersReducedMotion) {
       let lPhase = 0;
       function animateLiquid() {
-        lPhase += 0.025;
-        const fx = (0.013 + Math.sin(lPhase) * 0.003).toFixed(4);
-        const fy = (0.038 + Math.cos(lPhase * 1.3) * 0.007).toFixed(4);
+        lPhase += 0.028;
+        const fx = (0.013 + Math.sin(lPhase) * 0.0035).toFixed(4);
+        const fy = (0.038 + Math.cos(lPhase * 1.3) * 0.0075).toFixed(4);
         liquidTurb.setAttribute('baseFrequency', `${fx} ${fy}`);
+        if (liquidDisp) {
+          liquidDisp.setAttribute('scale', (4.4 + Math.sin(lPhase * 0.9) * 1.4).toFixed(2));
+        }
         requestAnimationFrame(animateLiquid);
       }
       requestAnimationFrame(animateLiquid);

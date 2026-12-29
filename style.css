@@ -222,8 +222,26 @@ img { max-width: 100%; display: block; }
 .hero-bg-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 68% 62% at 50% 44%, rgba(225, 139, 124, 0.16), transparent 72%);
+  background: radial-gradient(ellipse 72% 66% at 50% 44%, rgba(225, 139, 124, 0.2), transparent 72%);
   pointer-events: none;
+  animation: heroDiscIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-disc {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(280px, 44vw, 600px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(225, 139, 124, 0.26) 0%, rgba(225, 139, 124, 0.08) 46%, transparent 72%);
+  border: 1px solid rgba(225, 139, 124, 0.14);
+  pointer-events: none;
+  z-index: 0;
+  animation: heroDiscIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-theme="light"] .hero-disc {
+  background: radial-gradient(circle, rgba(184, 90, 74, 0.2) 0%, rgba(184, 90, 74, 0.06) 46%, transparent 72%);
 }
 .hero-rain-canvas {
   position: absolute;
@@ -254,9 +272,9 @@ img { max-width: 100%; display: block; }
   color: var(--accent);
   text-align: center;
   user-select: none;
-  opacity: 0.96;
+  opacity: 0.98;
   filter: url(#waterWaveFilter);
-  text-shadow: 0 12px 44px rgba(225, 139, 124, 0.25);
+  text-shadow: 0 14px 48px rgba(225, 139, 124, 0.28);
   will-change: transform, filter;
   display: flex;
   flex-direction: column;
@@ -267,6 +285,51 @@ img { max-width: 100%; display: block; }
   display: block;
   white-space: nowrap;
   will-change: transform;
+  background: linear-gradient(
+    115deg,
+    var(--accent) 0%,
+    #fff4ef 24%,
+    var(--accent) 46%,
+    rgba(234, 211, 200, 0.95) 68%,
+    var(--accent) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.16);
+  animation:
+    heroLineIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) both,
+    liquidWordSheen 7.5s ease-in-out infinite;
+}
+.hero-wordmark .wm-line:nth-child(2) {
+  animation-delay: 0.14s, 1.2s;
+}
+[data-theme="light"] .hero-wordmark .wm-line {
+  background: linear-gradient(
+    115deg,
+    var(--accent) 0%,
+    #ffffff 24%,
+    var(--accent) 48%,
+    #6b271c 74%,
+    var(--accent) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0.6px rgba(184, 90, 74, 0.24);
+}
+@keyframes heroDiscIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes heroLineIn {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes liquidWordSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 /* Frameless Waist-Up Portrait (Zero rounded border/frame) */
 .hero-portrait-stage {
@@ -325,12 +388,22 @@ img { max-width: 100%; display: block; }
   line-height: 1.3;
   color: var(--text-primary);
   margin: 0 0 12px;
+  animation: heroScriptWrite 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
 }
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
+  animation: heroFadeUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+}
+@keyframes heroScriptWrite {
+  from { clip-path: inset(-10% 100% -20% -5%); opacity: 0.2; }
+  to { clip-path: inset(-10% -5% -20% -5%); opacity: 1; }
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .btn-outline {
   display: inline-flex;
@@ -376,6 +449,14 @@ img { max-width: 100%; display: block; }
   align-items: flex-end;
   text-align: right;
   gap: 10px;
+  animation: heroFadeUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+}
+.hero-right .stamp-badge {
+  animation: heroBadgePop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s both;
+}
+@keyframes heroBadgePop {
+  from { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 .hero-name-tag {
   display: inline-flex;
@@ -1234,15 +1315,111 @@ img { max-width: 100%; display: block; }
   transform: translate(-50%, 0);
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal & Lorne Demo Curtain / Line Animations */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(26px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+.work-card .work-img-box,
+.about-img-wrap .about-img-inner,
+.journal-card .journal-img {
+  clip-path: inset(0% 0% 100% 0%);
+  transition: clip-path 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card.reveal.visible .work-img-box,
+.about-img-wrap.reveal.visible .about-img-inner,
+.journal-card .journal-img {
+  clip-path: inset(0% 0% 0% 0%);
+}
+.journal-grid.reveal:not(.visible) .journal-img {
+  clip-path: inset(0% 0% 100% 0%);
+}
+.work-card .work-img-box img,
+.about-img-wrap .about-img-inner img,
+.journal-card .journal-img img {
+  transform: scale(1.16);
+  transition: transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card.reveal.visible .work-img-box img,
+.about-img-wrap.reveal.visible .about-img-inner img,
+.journal-grid.reveal.visible .journal-img img {
+  transform: scale(1);
+}
+.work-card.reveal.visible:hover .work-img-box img,
+.journal-grid.reveal.visible .journal-card:hover .journal-img img {
+  transform: scale(1.05);
+}
+.section-head {
+  position: relative;
+  border-bottom-color: transparent;
+}
+.section-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--border);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.section-head.reveal.visible::after {
+  transform: scaleX(1);
+}
+.services-list.reveal .service-row,
+.specs-table.reveal .specs-row,
+.faq-list.reveal .faq-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.25s ease,
+              padding-left 0.25s ease;
+}
+.services-list.reveal.visible .service-row,
+.specs-table.reveal.visible .specs-row,
+.faq-list.reveal.visible .faq-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+.services-list.reveal.visible .service-row:nth-child(1),
+.specs-table.reveal.visible .specs-row:nth-child(1),
+.faq-list.reveal.visible .faq-item:nth-child(1) { transition-delay: 0.04s; }
+.services-list.reveal.visible .service-row:nth-child(2),
+.specs-table.reveal.visible .specs-row:nth-child(2),
+.faq-list.reveal.visible .faq-item:nth-child(2) { transition-delay: 0.1s; }
+.services-list.reveal.visible .service-row:nth-child(3),
+.specs-table.reveal.visible .specs-row:nth-child(3),
+.faq-list.reveal.visible .faq-item:nth-child(3) { transition-delay: 0.16s; }
+.services-list.reveal.visible .service-row:nth-child(4),
+.specs-table.reveal.visible .specs-row:nth-child(4),
+.faq-list.reveal.visible .faq-item:nth-child(4) { transition-delay: 0.22s; }
+.services-list.reveal.visible .service-row:nth-child(5),
+.specs-table.reveal.visible .specs-row:nth-child(5),
+.faq-list.reveal.visible .faq-item:nth-child(5) { transition-delay: 0.28s; }
+.services-list.reveal.visible .service-row:nth-child(6) { transition-delay: 0.34s; }
+.services-list.reveal.visible .service-row:nth-child(7) { transition-delay: 0.4s; }
+
+/* Full-Page Top-Glass Raindrop Canvas (Active Across Entire Page Except Hero) */
+.page-glass-rain-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.page-glass-rain-canvas.active {
+  opacity: 1;
 }
 
 /* Responsive */
@@ -1408,7 +1585,7 @@ img { max-width: 100%; display: block; }
 /* Post-Hero Transparent Water-Liquid Rising Name Stage */
 .liquid-stage {
   position: relative;
-  height: clamp(320px, 46vh, 460px);
+  height: clamp(340px, 48vh, 480px);
   width: 100%;
   overflow: hidden;
   background: linear-gradient(180deg, var(--bg-hero) 0%, var(--bg-body) 100%);
@@ -1416,6 +1593,19 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.liquid-glass-sheen {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 40% at 25% 30%, rgba(255, 255, 255, 0.08), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 75% 65%, rgba(225, 139, 124, 0.14), transparent 70%);
+  animation: liquidSheenDrift 12s ease-in-out infinite alternate;
+}
+@keyframes liquidSheenDrift {
+  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.06); }
 }
 .liquid-stage-backdrop {
   position: absolute;
